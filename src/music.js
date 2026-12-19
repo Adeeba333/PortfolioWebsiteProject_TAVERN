@@ -9,7 +9,7 @@ function removeUnlock() {
 
 export function startMusic() {
     if (!player){
-        player = new Audio ('public\audio\bgmusic.mp3')
+        player = new Audio ('public/audio/bgmusic.mp3')
         player.loop = true
         player.volume = 0.5
     }

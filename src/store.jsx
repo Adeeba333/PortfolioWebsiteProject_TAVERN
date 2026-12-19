@@ -18,11 +18,11 @@ export function useLocal(key, init) {
         } catch {}
     }, [key, value])
     return [value, setValue]
-    }
+}
 
-    const EMPTY = { games: [], merch: [] }
+const EMPTY = { games: [], merch: [] }
 
-    export function AppProvider({ children }) {
+export function AppProvider({ children }) {
     const [theme, setTheme] = useLocal('tv-theme', 'dark')
     const [musicOn, setMusicOn] = useLocal('tv-music', true)
     const [users, setUsers] = useLocal('tv-users', [])

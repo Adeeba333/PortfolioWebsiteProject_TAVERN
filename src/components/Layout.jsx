@@ -1,23 +1,30 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet,useLocation  } from "react-router-dom";
-import { Gamepad2 , Heart, Home, Menu, MessagwSquare , Moon, Music, Penline , Search , Sun, UserCircle , Users,  VolumeX , X } from 'lucide-react'
-import { useApp } from '..src\store.jsx'
-import { startMusic, stopMusic } from "..src\music.js";
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Gamepad2, Home, Menu, Moon, Music, Sun, UserCircle, VolumeX, X } from 'lucide-react'
+import { GiScrollQuill, GiDiscussion } from 'react-icons/gi'
+import { AiFillWechat, AiOutlineFileSearch } from 'react-icons/ai'
+import { BiBookHeart } from 'react-icons/bi'
+import { useApp } from '../store.jsx'
+import { startMusic, stopMusic } from '../music.js'
 
-const row = 'flex w-full items-center gap- rounded-lg px- py-2 font-display text-lg hover:bg-white/15'
+const row = 'flex w-full items-center gap-3 rounded-lg px-3 py-2 font-display text-lg hover:bg-white/15'
 
 export default function Layout() {
-    const { theme, toggleTheme , musicOn , toggleMusic, user, wishList } = useApp()
-    const [ open , setOpen ] = useState(false)
-    const { pathname } = useLoacation()
-    useEffect(() => setOpen(false) , [pathname])
+    const { theme, toggleTheme, musicOn, toggleMusic, user, wishlist } = useApp()
+    const [open, setOpen] = useState(false)
+    const { pathname } = useLocation()
+
+    useEffect(() => setOpen(false), [pathname])
+
     useEffect(() => {
-        if(musicOn) startMusic()
+        if (musicOn) startMusic()
         else stopMusic()
     }, [musicOn])
+
     const active = ({ isActive }) => `${row} ${isActive ? 'bg-white/20' : ''}`
+
     return (
-    <div className="flex min-h-screen bg-parchment font-sans text-ink dark:bg-cellar dark:text-parchment">
+        <div className="flex min-h-screen bg-parchment font-sans text-ink dark:bg-cellar dark:text-parchment">
         {open && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setOpen(false)} />}
         <aside className={`fixed inset-y-0 left-0 z-40 w-60 border-r-2 border-ink bg-oak text-parchment transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 dark:bg-[#3a2019] ${open ? 'translate-x-0' : '-translate-x-full'}`}>
             <div className="flex h-16 items-center justify-between border-b-2 border-ink px-4">
@@ -25,16 +32,16 @@ export default function Layout() {
             <button className="md:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button>
             </div>
             <nav className="flex flex-col gap-1 p-3">
-            <NavLink to="/search" className={active}><Search size={20} /> Search</NavLink>
-            <NavLink to="/chat" className={active}><MessageSquare size={20} /> Chat</NavLink>
-            <NavLink to="/reviews?tab=mine" className={active}><PenLine size={20} /> Review</NavLink>
+            <NavLink to="/search" className={active}><AiOutlineFileSearch size={20} /> Search</NavLink>
+            <NavLink to="/chat" className={active}><AiFillWechat size={20} /> Chat</NavLink>
+            <NavLink to="/reviews?tab=mine" className={active}><GiScrollQuill size={20} /> Review</NavLink>
             <button className={row} onClick={toggleTheme}>{theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />} Theme: {theme === 'dark' ? 'Dark' : 'Light'}</button>
             <button className={row} onClick={toggleMusic} aria-pressed={musicOn}>{musicOn ? <Music size={20} /> : <VolumeX size={20} />} Music: {musicOn ? 'On' : 'Off'}</button>
             <hr className="my-2 border-parchment/30" />
             <NavLink to="/" end className={active}><Home size={20} /> Home</NavLink>
             <NavLink to="/games" className={active}><Gamepad2 size={20} /> Games</NavLink>
-            <NavLink to="/communities" className={active}><Users size={20} /> Communities</NavLink>
-            <NavLink to="/wishlist" className={active}><Heart size={20} /> Wishlist ({wishlist.games.length + wishlist.merch.length})</NavLink>
+            <NavLink to="/communities" className={active}><GiDiscussion size={20} /> Communities</NavLink>
+            <NavLink to="/wishlist" className={active}><BiBookHeart size={20} /> Wishlist ({wishlist.games.length + wishlist.merch.length})</NavLink>
             </nav>
         </aside>
 
