@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Gamepad2, Home, Menu, Moon, Music, Sun, UserCircle, VolumeX, X } from 'lucide-react'
-import { GiScrollQuill, GiDiscussion } from 'react-icons/gi'
-import { AiFillWechat, AiOutlineFileSearch } from 'react-icons/ai'
+import { Home, Menu, UserCircle, X } from 'lucide-react'
+import { GiScrollQuill, GiDiscussion, GiVillage, GiMusicalScore, GiSun } from 'react-icons/gi'
+import { AiOutlineFileSearch } from 'react-icons/ai'
+import { SiHeroicgameslauncher } from 'react-icons/si'
+import { BsFillMoonStarsFill } from 'react-icons/bs'
 import { BiBookHeart } from 'react-icons/bi'
 import { useApp } from '../store.jsx'
 import { startMusic, stopMusic } from '../music.js'
@@ -16,6 +18,7 @@ export default function Layout() {
 
     useEffect(() => setOpen(false), [pathname])
 
+    // Music: tries to start when enabled. music.js retries on the first click if the browser blocks it.
     useEffect(() => {
         if (musicOn) startMusic()
         else stopMusic()
@@ -33,14 +36,14 @@ export default function Layout() {
             </div>
             <nav className="flex flex-col gap-1 p-3">
             <NavLink to="/search" className={active}><AiOutlineFileSearch size={20} /> Search</NavLink>
-            <NavLink to="/chat" className={active}><AiFillWechat size={20} /> Chat</NavLink>
+            <NavLink to="/chat" className={active}><GiDiscussion size={20} /> Chat</NavLink>
             <NavLink to="/reviews?tab=mine" className={active}><GiScrollQuill size={20} /> Review</NavLink>
-            <button className={row} onClick={toggleTheme}>{theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />} Theme: {theme === 'dark' ? 'Dark' : 'Light'}</button>
-            <button className={row} onClick={toggleMusic} aria-pressed={musicOn}>{musicOn ? <Music size={20} /> : <VolumeX size={20} />} Music: {musicOn ? 'On' : 'Off'}</button>
+            <button className={row} onClick={toggleTheme}>{theme === 'dark' ? <BsFillMoonStarsFill size={20} /> : <GiSun size={20} />} Theme: {theme === 'dark' ? 'Dark' : 'Light'}</button>
+            <button className={row} onClick={toggleMusic} aria-pressed={musicOn}><GiMusicalScore size={20} className={musicOn ? '' : 'opacity-50'} /> Music: {musicOn ? 'On' : 'Off'}</button>
             <hr className="my-2 border-parchment/30" />
             <NavLink to="/" end className={active}><Home size={20} /> Home</NavLink>
-            <NavLink to="/games" className={active}><Gamepad2 size={20} /> Games</NavLink>
-            <NavLink to="/communities" className={active}><GiDiscussion size={20} /> Communities</NavLink>
+            <NavLink to="/games" className={active}><SiHeroicgameslauncher size={20} /> Games</NavLink>
+            <NavLink to="/communities" className={active}><GiVillage size={20} /> Communities</NavLink>
             <NavLink to="/wishlist" className={active}><BiBookHeart size={20} /> Wishlist ({wishlist.games.length + wishlist.merch.length})</NavLink>
             </nav>
         </aside>

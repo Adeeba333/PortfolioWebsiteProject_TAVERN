@@ -5,8 +5,7 @@ import { rawg } from '../api.js'
 import { gameNews, merchFor, SEED_REVIEWS } from '../data.js'
 import { useApp, useLocal } from '../store.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
-import WikiList from '../components/WikiList.jsx'
-
+import WikiList from '../components/Wikilist.jsx'
 const TABS = ['Overview', 'Community', 'Characters', 'News', 'Reviews', 'Merch']
 
 export default function GameDetails() {

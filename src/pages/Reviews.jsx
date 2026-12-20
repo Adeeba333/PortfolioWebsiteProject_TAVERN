@@ -1,20 +1,21 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ImagePlus, Search, X } from 'lucide-react'
 import { SEED_REVIEWS, TAGS } from '../data.js'
 import { useApp, useLocal } from '../store.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import { resizeImage } from '../utils.js'
+import { useQueryParams } from '../useQueryParams.js'
 
 const MAX_PHOTOS = 3
 
 export default function Reviews() {
     const { user } = useApp()
     const [reviews, setReviews] = useLocal('tv-reviews', SEED_REVIEWS)
-    const [params, setParams] = useSearchParams()
+    const [params, update] = useQueryParams()
     const mine = params.get('tab') === 'mine'
-    const [q, setQ] = useState('')
-    const [tagFilter, setTagFilter] = useState('')
+    const q = params.get('q') || ''
+    const tagFilter = params.get('tag') || ''
     const preset = params.get('subject') || ''
     const [form, setForm] = useState({ tag: preset ? 'Game' : '', subject: preset, rating: '5', text: '', images: [] })
     const [photoError, setPhotoError] = useState('')
@@ -88,16 +89,16 @@ export default function Reviews() {
         </section>
 
         <div className="mb-4 flex flex-wrap gap-2">
-            <button className={`btn ${mine ? 'btn-alt' : ''}`} onClick={() => setParams({})}>All reviews</button>
-            <button className={`btn ${mine ? '' : 'btn-alt'}`} onClick={() => setParams({ tab: 'mine' })}>My reviews</button>
+            <button className={`btn ${mine ? 'btn-alt' : ''}`} onClick={() => update({ tab: '' })}>All reviews</button>
+            <button className={`btn ${mine ? '' : 'btn-alt'}`} onClick={() => update({ tab: 'mine' })}>My reviews</button>
         </div>
         <div className="mb-4 grid gap-3 sm:grid-cols-3">
             <label className="relative sm:col-span-2">
             <span className="sr-only">Search reviews</span>
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60" size={18} />
-            <input className="field pl-10" placeholder="Search reviews" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="field pl-10" placeholder="Search reviews" value={q} onChange={(e) => update({ q: e.target.value })} />
             </label>
-            <select className="field" aria-label="Filter by tag" value={tagFilter} onChange={(e) => setTagFilter(e.target.value)}>
+            <select className="field" aria-label="Filter by tag" value={tagFilter} onChange={(e) => update({ tag: e.target.value })}>
             <option value="">All tags</option>
             {TAGS.map((t) => <option key={t}>{t}</option>)}
             </select>
