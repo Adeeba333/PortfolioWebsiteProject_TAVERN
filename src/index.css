@@ -68,4 +68,10 @@ body { font-synthesis: none; }
     color: var(--color-blood); }
   .dark .h1, .dark .h2 { 
     color: var(--color-honey); }
+  .footer { 
+    font-family: var(--font-display); 
+    font-weight: 700; 
+    font-size: .85rem; 
+    color: var(--color-parchment); 
+  }
 }
