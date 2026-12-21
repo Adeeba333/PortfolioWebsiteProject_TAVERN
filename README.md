@@ -14,8 +14,6 @@ Browse thousands of games, read about their characters, save wishlists, write re
 
 </div>
 
-<!-- Add a screenshot of the landing page here: ![TAVERN home page](docs/screenshot.png) -->
-
 ## Features
 
 - **Landing page:** a sideways-scrolling news strip, a live community feed with Join buttons, a browse section and a review board.
@@ -27,7 +25,7 @@ Browse thousands of games, read about their characters, save wishlists, write re
 - **Global search:** look up games, communities, fandoms or characters.
 - **Accounts and profile:** sign up, sign in, change your name and profile photo.
 - **Dark and light theme** and **background music** with a toggle for each.
-- **Responsive layout:** a sidebar on desktop and a slide-in menu on phones.
+- **Responsive layout:** a sidebar on desktop that can be closed and opened again, and a slide-in menu on phones.
 
 ## Tech stack
 
@@ -153,6 +151,7 @@ There is no backend. Everything the visitor creates is saved in the browser's lo
 |---|---|
 | `tv-theme` | `dark` or `light` |
 | `tv-music` | Music on or off |
+| `tv-sidebar` | Sidebar closed or open on desktop |
 | `tv-users` | Accounts created in this browser |
 | `tv-session` | Which account is signed in |
 | `tv-wishes` | Wishlists (games and merch), one per account |
